@@ -4,10 +4,12 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 import tseslint from 'typescript-eslint'
 import { globalIgnores } from 'eslint/config'
+import warnOnly from 'eslint-plugin-only-warn';
 
 export default tseslint.config([
-  globalIgnores(['dist']),
-  {
+  globalIgnores(['dist']), {
+    plugins: { 'only-warn': warnOnly },
+  }, {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
