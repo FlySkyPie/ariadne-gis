@@ -1,5 +1,8 @@
 import createDb from 'knex';
 
+/**
+ * @todo Add case handler to check file and tables before run schemas
+ */
 export const init_db = async (filename: string) => {
     const kenx = createDb({
         client: 'better-sqlite3',
