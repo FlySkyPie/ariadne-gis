@@ -1,14 +1,23 @@
 import { select } from '@inquirer/prompts';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
 import { loadData } from './load';
 
-/**
- * @todo Read files of `input/*.csv` in the folder.
- */
-const choices = [{
-    name: 'foo.csv',
-    value: '/some/where/foo.csv',
-},];
+// Read CSV files from the input folder
+const inputDir = path.resolve(__dirname, '../input');
+const files = await fs.readdir(inputDir);
+const csvFiles = files.filter(file => file.endsWith('.csv'));
+
+const choices = csvFiles.map(file => ({
+    name: file,
+    value: path.join(inputDir, file),
+}));
+
+if (choices.length === 0) {
+    console.log('No CSV files found in the input directory.');
+    process.exit(1);
+}
 
 const filepath = await select({
     message: 'Select a file to import',
