@@ -107,6 +107,22 @@ export const loadData = async (filepath: string) => {
     };
 
     for (const item of result.data) {
+        if (!item['行政區'] ||
+            !item['里別'] ||
+            !item['分隊'] ||
+            !item['局編'] ||
+            !item['車號'] ||
+            !item['路線'] ||
+            !item['車次'] ||
+            !item['抵達時間'] ||
+            !item['離開時間'] ||
+            !item['地點'] ||
+            !item['經度'] ||
+            !item['緯度']
+        ) {
+            continue;
+        }
+
         try {
             await knex('sites').insert({
                 district_id: dataMap.district.get(item['行政區']),

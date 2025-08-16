@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { loadData } from './load';
+import { init_db } from './init_db';
 
 // Read CSV files from the input folder
 const inputDir = path.resolve(__dirname, '../input');
@@ -24,4 +25,5 @@ const filepath = await select({
     choices,
 });
 
+await init_db(path.resolve(__dirname, "../src/assets/data.db"))
 await loadData(filepath);
