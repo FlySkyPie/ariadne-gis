@@ -7,19 +7,31 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "convert": "vite-node scripts/convert.ts"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.85.3",
+    "axios": "^1.11.0",
+    "axios-mock-adapter": "^2.1.0",
+    "debug": "^4.4.1",
+    "kysely": "^0.28.5",
     "maplibre-gl": "^5.6.2",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-map-gl": "^8.0.4",
-    "react-resize-detector": "^12.1.0"
+    "react-resize-detector": "^12.1.0",
+    "sql.js": "^1.13.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
+    "@inquirer/prompts": "^7.8.1",
+    "@types/debug": "^4.1.12",
+    "@types/geojson": "^7946.0.16",
+    "@types/papaparse": "^5.3.16",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
+    "@types/sql.js": "^1.4.9",
     "@vitejs/plugin-react": "^5.0.0",
     "better-sqlite3": "^12.2.0",
     "eslint": "^9.33.0",
@@ -28,8 +40,10 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
     "knex": "^3.1.0",
+    "papaparse": "^5.5.3",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.39.1",
-    "vite": "^7.1.2"
+    "vite": "^7.1.2",
+    "vite-node": "^3.2.4"
   }
 }
