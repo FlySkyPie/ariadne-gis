@@ -1,16 +1,13 @@
-import { useEffect, useState } from "react";
-
+import { useSitesQuery } from "../queries/sites";
 import type { ISite } from "../models/site";
-import { client } from "../api/client";
 
 export const useSites = () => {
-    const [data, setData] = useState<ISite[]>();
-
-    useEffect(() => {
-        client.get("/sites").then(res => res.data).then(data => {
-            setData(data);
-        })
-    }, []);
-
-    return data;
+  const { data, isLoading, isError, error } = useSitesQuery();
+  
+  return {
+    sites: data,
+    isLoading,
+    isError,
+    error
+  };
 };
