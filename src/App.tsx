@@ -2,7 +2,7 @@ import { useResizeDetector } from 'react-resize-detector';
 import Map from 'react-map-gl/maplibre';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-import { SimpleLayer } from './layers/simple';
+import { SiteOverviewLayer } from './layers/site-overview';
 
 function App() {
   const { width, height, ref } = useResizeDetector<HTMLDivElement>();
@@ -23,8 +23,9 @@ function App() {
         }}
         style={{ width, height }}
         mapStyle="https://pnorman.github.io/tilekiln-shortbread-demo/colorful.json"
+        interactive
       >
-        <SimpleLayer />
+        <SiteOverviewLayer />
       </Map>
     </div>
   )
