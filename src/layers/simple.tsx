@@ -2,13 +2,13 @@ import type { FeatureCollection } from 'geojson';
 import { useMemo } from 'react';
 import { Layer, Source } from "react-map-gl/maplibre";
 
-import { useSites } from "../hooks/use-sites";
+import { useSitesQuery } from '../queries/sites';
 
 export const SimpleLayer: React.FC = () => {
-    const sites = useSites();
+    const { data, } = useSitesQuery();
 
     const geojson = useMemo<FeatureCollection>(() => {
-        if (!sites) {
+        if (!data) {
             return { type: 'FeatureCollection', features: [] };
         }
 
@@ -19,13 +19,13 @@ export const SimpleLayer: React.FC = () => {
                     type: 'Feature',
                     geometry: {
                         type: 'MultiPoint',
-                        coordinates: sites.map(({ longitude, latitude }) => [longitude, latitude] as const)
+                        coordinates: data.map(({ longitude, latitude }) => [longitude, latitude] as const)
                     },
                     properties: { title: '915 Front Street, San Francisco, California' }
                 }
             ]
         };
-    }, [sites]);
+    }, [data]);
 
     return (
         <Source id="my-data" type="geojson" data={geojson}>

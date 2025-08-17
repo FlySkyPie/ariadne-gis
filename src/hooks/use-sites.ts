@@ -1,6 +1,8 @@
 import { useSitesQuery } from "../queries/sites";
-import type { ISite } from "../models/site";
 
+/**
+ * @deprecated Using `useSitesQuery` instead.
+ */
 export const useSites = () => {
   const { data, isLoading, isError, error } = useSitesQuery();
   
