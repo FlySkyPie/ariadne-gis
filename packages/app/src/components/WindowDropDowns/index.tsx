@@ -4,22 +4,29 @@ import clsx from 'clsx';
 import WindowDropDown from './WindowDropDown';
 import styles from './styles.module.scss';
 
-export function WindowDropDowns({
+interface IProps {
+  items: Record<string, any>,
+  onClickItem: (...args: any[]) => void,
+  className?: string,
+  height?: number,
+};
+
+export const WindowDropDowns: React.FC<IProps> = ({
   items,
   onClickItem,
   className,
   height = 20,
-}) {
-  const dropDown = useRef(null);
+}) => {
+  const dropDown = useRef<any>(null);
   const [openOption, setOpenOption] = useState('');
-  function hoverOption(option) {
+  function hoverOption(option: any) {
     if (openOption) setOpenOption(option);
   }
-  function _onClickItem(name) {
+  function _onClickItem(name: any) {
     setOpenOption('');
     onClickItem(name);
   }
-  function onMouseUp(e) {
+  function onMouseUp(e: any) {
     if (!dropDown.current.contains(e.target)) setOpenOption('');
   }
   useEffect(() => {

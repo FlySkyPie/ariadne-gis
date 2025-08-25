@@ -70,6 +70,8 @@ function WinXP() {
       dispatch({ type: ActionType.ADD_APP, payload: appSettings.Notepad });
     else if (o === 'Paint')
       dispatch({ type: ActionType.ADD_APP, payload: appSettings.Paint });
+    else if (o === 'Taipei Trash')
+      dispatch({ type: ActionType.ADD_APP, payload: appSettings.TaipeiTrash });
     else if (o === 'Log Off')
       dispatch({ type: ActionType.POWER_OFF, payload: POWER_STATE.LOG_OFF });
     else if (o === 'Turn Off Computer')

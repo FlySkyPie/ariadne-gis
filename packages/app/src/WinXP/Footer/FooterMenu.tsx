@@ -24,6 +24,7 @@ import user from '../../assets/windowsIcons/user.png';
 import shut from '../../assets/windowsIcons/310(32x32).png';
 import allProgramsIcon from '../../assets/windowsIcons/all-programs.ico';
 import notepad from '../../assets/windowsIcons/327(32x32).png';
+import garbageTruck from '../../assets/windowsIcons/garbage-truck.png';
 import empty from '../../assets/empty.png';
 
 import { AllPrograms, ConnectTo, MyRecentDocuments } from './FooterMenuData';
@@ -68,6 +69,7 @@ const FooterMenu: React.FC<IFooterMenuProps> = ({ className, onClick }) => {
               { icon: paint, text: 'Paint' },
               { icon: mediaPlayer, text: 'Windows Media Player' },
               { icon: messenger, text: 'Windows Messenger' },
+              { icon: garbageTruck, text: 'Taipei Trash' },
             ]}
           />
           <div style={{ flex: 1 }} />

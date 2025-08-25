@@ -3,11 +3,13 @@ import ErrorBox from './ErrorBox';
 import MyComputer from './MyComputer';
 import Notepad from './Notepad';
 import Paint from './Paint';
+import TaipeiTrash from './TaipeiTrash';
 import iePaper from '../../assets/windowsIcons/ie-paper.png';
 import error from '../../assets/windowsIcons/897(16x16).png';
 import computer from '../../assets/windowsIcons/676(16x16).png';
 import notepad from '../../assets/windowsIcons/327(16x16).png';
 import paint from '../../assets/windowsIcons/680(16x16).png';
+import garbageTruck from '../../assets/windowsIcons/garbage-truck.png';
 
 interface IAppSetting {
   header: {
@@ -130,5 +132,24 @@ export const appSettings: Record<string, IAppSetting> = {
     minimized: false,
     maximized: window.innerWidth < 800,
     multiInstance: true,
+  },
+  TaipeiTrash:{
+    header: {
+      icon: garbageTruck,
+      title: 'Taipei Trash',
+    },
+    component: TaipeiTrash,
+    defaultSize: {
+      width: 300,
+      height: 300,
+    },
+    defaultOffset: {
+      x: 280,
+      y: 70,
+    },
+    resizable: true,
+    minimized: false,
+    maximized: window.innerWidth < 800,
+    multiInstance: false,
   },
 };
