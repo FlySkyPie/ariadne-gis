@@ -20,31 +20,28 @@ function WinXP() {
   const ref = useRef(null);
   const mouse = useMouse(ref);
   const focusedAppId = getFocusedAppId();
-  const onFocusApp = useCallback(id => {
+  const onFocusApp = useCallback((id: any) => {
     dispatch({ type: ActionType.FOCUS_APP, payload: id });
   }, []);
-  const onMaximizeWindow = useCallback(
-    id => {
-      if (focusedAppId === id) {
-        dispatch({ type: ActionType.TOGGLE_MAXIMIZE_APP, payload: id });
-      }
-    },
+  const onMaximizeWindow = useCallback((id: any) => {
+    if (focusedAppId === id) {
+      dispatch({ type: ActionType.TOGGLE_MAXIMIZE_APP, payload: id });
+    }
+  },
     [focusedAppId],
   );
-  const onMinimizeWindow = useCallback(
-    id => {
-      if (focusedAppId === id) {
-        dispatch({ type: ActionType.MINIMIZE_APP, payload: id });
-      }
-    },
+  const onMinimizeWindow = useCallback((id: any) => {
+    if (focusedAppId === id) {
+      dispatch({ type: ActionType.MINIMIZE_APP, payload: id });
+    }
+  },
     [focusedAppId],
   );
-  const onCloseApp = useCallback(
-    id => {
-      if (focusedAppId === id) {
-        dispatch({ type: ActionType.DEL_APP, payload: id });
-      }
-    },
+  const onCloseApp = useCallback((id: any) => {
+    if (focusedAppId === id) {
+      dispatch({ type: ActionType.DEL_APP, payload: id });
+    }
+  },
     [focusedAppId],
   );
   function onMouseDownFooterApp(id: any) {
@@ -105,10 +102,9 @@ function WinXP() {
   function onMouseUpDesktop() {
     dispatch({ type: ActionType.END_SELECT });
   }
-  const onIconsSelected = useCallback(
-    iconIds => {
-      dispatch({ type: ActionType.SELECT_ICONS, payload: iconIds });
-    },
+  const onIconsSelected = useCallback((iconIds: any) => {
+    dispatch({ type: ActionType.SELECT_ICONS, payload: iconIds });
+  },
     [dispatch],
   );
   function onClickModalButton() {
