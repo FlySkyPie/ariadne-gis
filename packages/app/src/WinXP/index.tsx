@@ -11,6 +11,7 @@ import { appSettings } from './apps/app-settings';
 import Modal from './Modal';
 import Footer from './Footer';
 import Windows from './Windows';
+import { MapCanvas } from './Map';
 import { reducer, initState } from './reducer';
 import styles from './styles.module.scss';
 
@@ -115,6 +116,7 @@ function WinXP() {
       onMouseDown={onMouseDownDesktop}
     // state={state.powerState}
     >
+      <MapCanvas />
       <DashedBox startPos={state.selecting} mouse={mouse} />
       <Windows
         apps={state.apps}
