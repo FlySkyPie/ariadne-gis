@@ -11,7 +11,6 @@ import { appSettings } from './apps/app-settings';
 import Modal from './Modal';
 import Footer from './Footer';
 import Windows from './Windows';
-import Icons from './Icons';
 import { reducer, initState } from './reducer';
 import styles from './styles.module.scss';
 
@@ -50,15 +49,6 @@ function WinXP() {
     } else {
       dispatch({ type: ActionType.FOCUS_APP, payload: id });
     }
-  }
-  function onMouseDownIcon(id: any) {
-    dispatch({ type: ActionType.FOCUS_ICON, payload: id });
-  }
-  function onDoubleClickIcon(component: any) {
-    const appSetting = Object.values(appSettings).find(
-      setting => setting.component === component,
-    );
-    dispatch({ type: ActionType.ADD_APP, payload: appSetting });
   }
   function getFocusedAppId() {
     if (state.focusing !== FOCUSING.WINDOW) return -1;
@@ -102,11 +92,6 @@ function WinXP() {
   function onMouseUpDesktop() {
     dispatch({ type: ActionType.END_SELECT });
   }
-  const onIconsSelected = useCallback((iconIds: any) => {
-    dispatch({ type: ActionType.SELECT_ICONS, payload: iconIds });
-  },
-    [dispatch],
-  );
   function onClickModalButton() {
     dispatch({ type: ActionType.CANCEL_POWER_OFF });
     dispatch({
@@ -130,15 +115,6 @@ function WinXP() {
       onMouseDown={onMouseDownDesktop}
     // state={state.powerState}
     >
-      <Icons
-        icons={state.icons}
-        onMouseDown={onMouseDownIcon}
-        onDoubleClick={onDoubleClickIcon}
-        displayFocus={state.focusing === FOCUSING.ICON}
-        mouse={mouse}
-        selecting={state.selecting}
-        setSelectedIcons={onIconsSelected}
-      />
       <DashedBox startPos={state.selecting} mouse={mouse} />
       <Windows
         apps={state.apps}
