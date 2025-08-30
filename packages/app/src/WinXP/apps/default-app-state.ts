@@ -1,8 +1,8 @@
 import iePaper from '../../assets/windowsIcons/ie-paper.png';
 import computer from '../../assets/windowsIcons/676(16x16).png';
 
-import InternetExplorer from './InternetExplorer';
-import MyComputer from './MyComputer';
+import InternetExplorer from './InternetExplorer/component';
+import MyComputer from './MyComputer/component';
 
 const gen = () => {
     let id = -1;

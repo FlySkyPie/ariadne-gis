@@ -1,6 +1,6 @@
-import InternetExplorer from './InternetExplorer';
-import ErrorBox from './ErrorBox';
-import MyComputer from './MyComputer';
-import Notepad from './Notepad';
+import InternetExplorer from './InternetExplorer/component';
+import ErrorBox from './ErrorBox/component';
+import MyComputer from './MyComputer/component';
+import Notepad from './Notepad/component';
 
 export { InternetExplorer, ErrorBox, MyComputer, Notepad, };
