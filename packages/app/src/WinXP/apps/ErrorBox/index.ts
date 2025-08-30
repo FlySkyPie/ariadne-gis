@@ -1,5 +1,6 @@
 import { lazy } from 'react';
-import type { AppManifest } from '../../../interfaces/app-manifest';
+
+import type { AppManifest } from '@ariadne/sdk';
 
 import icon from './assets/fxemoji--crossmark.svg?url';
 

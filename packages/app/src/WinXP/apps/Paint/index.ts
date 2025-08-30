@@ -1,5 +1,6 @@
 import { lazy } from 'react';
-import type { AppManifest } from '../../../interfaces/app-manifest';
+
+import type { AppManifest } from '@ariadne/sdk';
 
 import paint from '../../../assets/windowsIcons/680(16x16).png';
 

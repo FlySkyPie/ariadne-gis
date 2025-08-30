@@ -1,4 +1,4 @@
-import type { AppManifest } from '../../interfaces/app-manifest';
+import type { AppManifest } from '@ariadne/sdk';
 
 import { appSettings } from './app-settings';
 

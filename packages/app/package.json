@@ -5,6 +5,7 @@
   "author": "ShizukuIchi <shizukuichi@gmail.com>",
   "homepage": "https://winxp.now.sh",
   "dependencies": {
+    "@ariadne/sdk": "workspace:*",
     "clsx": "^2.1.1",
     "lodash.samplesize": "^4.2.0",
     "maplibre-gl": "^5.7.0",

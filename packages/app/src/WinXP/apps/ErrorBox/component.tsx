@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import type { AppProps } from '../../../interfaces/app-props';
+import type { AppProps } from '@ariadne/sdk';
 import errorSoundSrc from '../../../assets/sounds/error.wav';
 
 // import errorUrl from './assets/897(32x32).png?url';

@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 
-import type { AppManifest } from '../../../interfaces/app-manifest';
+import type { AppManifest } from '@ariadne/sdk';
 
 import garbageTruck from './assets/garbage-truck.png';
 
