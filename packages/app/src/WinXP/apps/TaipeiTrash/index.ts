@@ -8,6 +8,8 @@ const TaipeiTrash = lazy(() => import('./component'));;
 
 const manifest: AppManifest = {
   id: "FlyPie.TaipeiTrash",
+  name: 'TaipeiTrash',
+  icon: garbageTruck,
   header: {
     icon: garbageTruck,
     title: 'Taipei Trash',

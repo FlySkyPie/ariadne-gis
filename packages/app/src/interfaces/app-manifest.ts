@@ -2,6 +2,8 @@ import type { AppProps } from "./app-props";
 
 export interface AppManifest {
     id: string;
+    name: string;
+    icon: string;
     header: {
         icon: string;
         title: string;

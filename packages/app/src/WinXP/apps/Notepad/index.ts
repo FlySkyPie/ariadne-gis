@@ -7,6 +7,8 @@ const Notepad = lazy(() => import('./component'));;
 
 const manifest: AppManifest = {
   id: "ShizukuIchi.winXP.Notepad",
+  name: 'Notepad',
+  icon: notepad,
   header: {
     icon: notepad,
     title: 'Untitled - Notepad',

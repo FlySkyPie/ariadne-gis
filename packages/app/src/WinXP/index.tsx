@@ -62,17 +62,13 @@ function WinXP() {
     dispatch({ type: ActionType.FOCUS_DESKTOP });
   }
   function onClickMenuItem(o?: string) {
-    if (o === 'Internet')
-      dispatch({ type: ActionType.ADD_APP, payload: appSettings['Internet Explorer'] });
-    else if (o === 'My Computer')
-      dispatch({ type: ActionType.ADD_APP, payload: appSettings['My Computer'] });
-    else if (o === 'Notepad')
-      dispatch({ type: ActionType.ADD_APP, payload: appSettings.Notepad });
-    else if (o === 'Paint')
-      dispatch({ type: ActionType.ADD_APP, payload: appSettings.Paint });
-    else if (o === 'Taipei Trash')
-      dispatch({ type: ActionType.ADD_APP, payload: appSettings.TaipeiTrash });
-    else if (o === 'Log Off')
+    const app = Object.values(appSettings).find(item => item.id === o);
+    if (app) {
+      dispatch({ type: ActionType.ADD_APP, payload: app });
+      return;
+    }
+
+    if (o === 'Log Off')
       dispatch({ type: ActionType.POWER_OFF, payload: POWER_STATE.LOG_OFF });
     else if (o === 'Turn Off Computer')
       dispatch({ type: ActionType.POWER_OFF, payload: POWER_STATE.TURN_OFF });

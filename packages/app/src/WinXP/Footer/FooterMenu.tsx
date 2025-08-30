@@ -2,11 +2,7 @@ import { useState } from 'react';
 import clsx from 'clsx';
 
 import SubMenu from '../../components/SubMenu';
-import ie from '../../assets/windowsIcons/ie.png';
 import setAccess from '../../assets/windowsIcons/227(32x32).png';
-import outlook from '../../assets/windowsIcons/887(32x32).png';
-import mediaPlayer from '../../assets/windowsIcons/846(32x32).png';
-import messenger from '../../assets/windowsIcons/msn.png';
 import documents from '../../assets/windowsIcons/308(32x32).png';
 import recentDocuments from '../../assets/windowsIcons/301(32x32).png';
 import pictures from '../../assets/windowsIcons/307(32x32).png';
@@ -15,7 +11,6 @@ import computer from '../../assets/windowsIcons/676(32x32).png';
 import controlPanel from '../../assets/windowsIcons/300(32x32).png';
 import connect from '../../assets/windowsIcons/309(32x32).png';
 import printer from '../../assets/windowsIcons/549(32x32).png';
-import paint from '../../assets/windowsIcons/680(32x32).png';
 import help from '../../assets/windowsIcons/747(32x32).png';
 import search from '../../assets/windowsIcons/299(32x32).png';
 import run from '../../assets/windowsIcons/743(32x32).png';
@@ -23,12 +18,10 @@ import lock from '../../assets/windowsIcons/546(32x32).png';
 import user from '../../assets/windowsIcons/user.png';
 import shut from '../../assets/windowsIcons/310(32x32).png';
 import allProgramsIcon from '../../assets/windowsIcons/all-programs.ico';
-import notepad from '../../assets/windowsIcons/327(32x32).png';
 import empty from '../../assets/empty.png';
 
-import taipeiTrash from '../apps/TaipeiTrash';
-
 import { AllPrograms, ConnectTo, MyRecentDocuments } from './FooterMenuData';
+import { AppList } from './AppList';
 import styles from './footer.styles.module.scss';
 
 interface IFooterMenuProps {
@@ -56,23 +49,7 @@ const FooterMenu: React.FC<IFooterMenuProps> = ({ className, onClick }) => {
       <section className={styles["menu"]} onMouseOver={onMouseOver}>
         <hr className={styles["orange-hr"]} />
         <div className={styles["menu__left"]}>
-          <Item onClick={onClick} text="Internet" icon={ie}>
-            <div className={styles["menu__item__subtext"]}>Internet Explorer</div>
-          </Item>
-          <Item onClick={onClick} text="E-mail" icon={outlook}>
-            <div className={styles["menu__item__subtext"]}>Outlook Express</div>
-          </Item>
-          <div className={styles["menu__separator"]} />
-          <Items
-            onClick={onClick}
-            items={[
-              { icon: notepad, text: 'Notepad' },
-              { icon: paint, text: 'Paint' },
-              { icon: mediaPlayer, text: 'Windows Media Player' },
-              { icon: messenger, text: 'Windows Messenger' },
-              { icon: taipeiTrash.header.icon, text: 'Taipei Trash' },
-            ]}
-          />
+          <AppList onClick={onClick} />
           <div style={{ flex: 1 }} />
           <div className={styles["menu__separator"]} />
           <Item

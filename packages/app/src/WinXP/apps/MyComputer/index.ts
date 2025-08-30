@@ -7,6 +7,8 @@ const MyComputer = lazy(() => import('./component'));;
 
 const manifest: AppManifest = {
   id: "ShizukuIchi.winXP.MyComputer",
+  name: 'My Computer',
+  icon: computer,
   header: {
     icon: computer,
     title: 'My Computer',

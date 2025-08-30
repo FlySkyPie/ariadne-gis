@@ -7,6 +7,8 @@ const ErrorApp = lazy(() => import('./component'));;
 
 const manifest: AppManifest = {
     id: "system.error",
+    name: 'Error',
+    icon,
     header: {
         icon,
         title: 'C:\\',

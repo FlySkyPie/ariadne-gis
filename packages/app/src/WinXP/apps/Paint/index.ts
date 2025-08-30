@@ -7,6 +7,8 @@ const Paint = lazy(() => import('./component'));;
 
 const manifest: AppManifest = {
   id: "ShizukuIchi.winXP.Paint",
+  name: 'Paint',
+  icon: paint,
   header: {
     icon: paint,
     title: 'Untitled - Paint',
