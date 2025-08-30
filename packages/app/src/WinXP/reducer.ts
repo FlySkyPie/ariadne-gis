@@ -28,11 +28,11 @@ export const initState: IState = {
     powerState: POWER_STATE.START,
 };
 
-export const reducer = (state: any, action: IActions): IState => {
+export const reducer = (state: IState, action: IActions): IState => {
     switch (action.type) {
         case ActionType.ADD_APP:
             const app = state.apps.find(
-                (_app: any) => _app.component === action.payload.component,
+                (_app) => _app.component === action.payload.component,
             );
             if (action.payload.multiInstance || !app) {
                 return {
@@ -50,7 +50,7 @@ export const reducer = (state: any, action: IActions): IState => {
                     focusing: FOCUSING.WINDOW,
                 };
             }
-            const apps = state.apps.map((app: any) =>
+            const apps = state.apps.map((app) =>
                 app.component === action.payload.component
                     ? { ...app, zIndex: state.nextZIndex, minimized: false }
                     : app,
@@ -65,16 +65,16 @@ export const reducer = (state: any, action: IActions): IState => {
             if (state.focusing !== FOCUSING.WINDOW) return state;
             return {
                 ...state,
-                apps: state.apps.filter((app: any) => app.id !== action.payload),
+                apps: state.apps.filter((app) => app.id !== action.payload),
                 focusing:
                     state.apps.length > 1
                         ? FOCUSING.WINDOW
-                        : state.icons.find((icon: any) => icon.isFocus)
+                        : state.icons.find((icon) => icon.isFocus)
                             ? FOCUSING.ICON
                             : FOCUSING.DESKTOP,
             };
         case ActionType.FOCUS_APP: {
-            const apps = state.apps.map((app: any) =>
+            const apps = state.apps.map((app) =>
                 app.id === action.payload
                     ? { ...app, zIndex: state.nextZIndex, minimized: false }
                     : app,
@@ -88,7 +88,7 @@ export const reducer = (state: any, action: IActions): IState => {
         }
         case ActionType.MINIMIZE_APP: {
             if (state.focusing !== FOCUSING.WINDOW) return state;
-            const apps = state.apps.map((app: any) =>
+            const apps = state.apps.map((app) =>
                 app.id === action.payload ? { ...app, minimized: true } : app,
             );
             return {
@@ -99,7 +99,7 @@ export const reducer = (state: any, action: IActions): IState => {
         }
         case ActionType.TOGGLE_MAXIMIZE_APP: {
             if (state.focusing !== FOCUSING.WINDOW) return state;
-            const apps = state.apps.map((app: any) =>
+            const apps = state.apps.map((app) =>
                 app.id === action.payload ? { ...app, maximized: !app.maximized } : app,
             );
             return {
@@ -109,7 +109,7 @@ export const reducer = (state: any, action: IActions): IState => {
             };
         }
         case ActionType.FOCUS_ICON: {
-            const icons = state.icons.map((icon: any) => ({
+            const icons = state.icons.map((icon) => ({
                 ...icon,
                 isFocus: icon.id === action.payload,
             }));
@@ -120,7 +120,7 @@ export const reducer = (state: any, action: IActions): IState => {
             };
         }
         case ActionType.SELECT_ICONS: {
-            const icons = state.icons.map((icon: any) => ({
+            const icons = state.icons.map((icon) => ({
                 ...icon,
                 isFocus: action.payload.includes(icon.id),
             }));
@@ -134,7 +134,7 @@ export const reducer = (state: any, action: IActions): IState => {
             return {
                 ...state,
                 focusing: FOCUSING.DESKTOP,
-                icons: state.icons.map((icon: any) => ({
+                icons: state.icons.map((icon) => ({
                     ...icon,
                     isFocus: false,
                 })),
@@ -143,7 +143,7 @@ export const reducer = (state: any, action: IActions): IState => {
             return {
                 ...state,
                 focusing: FOCUSING.DESKTOP,
-                icons: state.icons.map((icon: any) => ({
+                icons: state.icons.map((icon) => ({
                     ...icon,
                     isFocus: false,
                 })),
