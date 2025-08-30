@@ -1,4 +1,4 @@
-import React, { useRef, memo } from 'react';
+import React, { useRef, memo, Suspense } from 'react';
 import useWindowSize from 'react-use/lib/useWindowSize';
 import clsx from 'clsx';
 
@@ -47,7 +47,7 @@ const Window = memo(function ({
   defaultOffset,
   resizable,
   maximized,
-  component,
+  component: AppComponent,
   zIndex,
   isFocus,
   className,
@@ -138,12 +138,13 @@ const Window = memo(function ({
         />
       </header>
       <div className={styles["app__content"]}>
-        {component({
-          onClose: _onMouseUpClose,
-          onMinimize: _onMouseUpMinimize,
-          isFocus,
-          ...injectProps,
-        })}
+        <Suspense fallback={null}>
+          <AppComponent
+            onClose={_onMouseUpClose}
+            onMinimize={_onMouseUpMinimize}
+            isFocus={isFocus}
+            {...injectProps} />
+        </Suspense>
       </div>
     </div>
   );

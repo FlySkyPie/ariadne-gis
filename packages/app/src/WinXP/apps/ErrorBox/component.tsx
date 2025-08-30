@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 
+import type { AppProps } from '../../../interfaces/app-props';
 import errorSoundSrc from '../../../assets/sounds/error.wav';
-import error from '../../../assets/windowsIcons/897(32x32).png';
 
+// import errorUrl from './assets/897(32x32).png?url';
+import errorUrl from './assets/fxemoji--crossmark.svg?url';
 import styles from './styles.module.scss';
 
 function lineBreak(str: string) {
@@ -13,7 +15,7 @@ function lineBreak(str: string) {
   ));
 }
 
-interface IProps {
+interface IProps extends AppProps {
   onClose: any;
   message?: string
 };
@@ -29,7 +31,7 @@ const Error: React.FC<IProps> = ({ onClose, message = "Something's wrong!" }) =>
   return (
     <div className={styles.root}>
       <div className={styles["error__top"]}>
-        <img src={error} alt="error" className={styles["error__img"]} />
+        <img src={errorUrl} alt="error" className={styles["error__img"]} />
         <div className={styles["error__messages"]}>{lineBreak(message)}</div>
       </div>
       <div className={styles["error__bottom"]}>

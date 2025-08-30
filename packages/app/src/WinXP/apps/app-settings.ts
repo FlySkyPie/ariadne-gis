@@ -1,15 +1,13 @@
 import InternetExplorer from './InternetExplorer/component';
-import ErrorBox from './ErrorBox/component';
-import MyComputer from './MyComputer/component';
 import Notepad from './Notepad/component';
 import Paint from './Paint/component';
 import TaipeiTrash from './TaipeiTrash/component';
 import iePaper from '../../assets/windowsIcons/ie-paper.png';
-import error from '../../assets/windowsIcons/897(16x16).png';
-import computer from '../../assets/windowsIcons/676(16x16).png';
 import notepad from '../../assets/windowsIcons/327(16x16).png';
 import paint from '../../assets/windowsIcons/680(16x16).png';
 import garbageTruck from '../../assets/windowsIcons/garbage-truck.png';
+
+import error from './ErrorBox';
 
 interface IAppSetting {
   header: {
@@ -55,46 +53,7 @@ export const appSettings: Record<string, IAppSetting> = {
     maximized: window.innerWidth < 800,
     multiInstance: true,
   },
-  Error: {
-    header: {
-      icon: error,
-      title: 'C:\\',
-      buttons: ['close'],
-      noFooterWindow: true,
-    },
-    component: ErrorBox,
-    defaultSize: {
-      width: 380,
-      height: 0,
-    },
-    defaultOffset: {
-      x: window.innerWidth / 2 - 190,
-      y: window.innerHeight / 2 - 60,
-    },
-    resizable: false,
-    minimized: false,
-    maximized: false,
-    multiInstance: true,
-  },
-  'My Computer': {
-    header: {
-      icon: computer,
-      title: 'My Computer',
-    },
-    component: MyComputer,
-    defaultSize: {
-      width: 660,
-      height: 500,
-    },
-    defaultOffset: {
-      x: 260,
-      y: 50,
-    },
-    resizable: true,
-    minimized: false,
-    maximized: window.innerWidth < 800,
-    multiInstance: false,
-  },
+  Error: error,
   Notepad: {
     header: {
       icon: notepad,
