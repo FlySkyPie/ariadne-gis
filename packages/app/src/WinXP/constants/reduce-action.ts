@@ -26,16 +26,6 @@ export interface ToggleMaximizeAppAction {
     payload: any;
 };
 
-export interface FocuIconAction {
-    type: ActionType.FOCUS_ICON;
-    payload: any;
-};
-
-export interface SelectIconsAction {
-    type: ActionType.SELECT_ICONS;
-    payload: any;
-};
-
 export interface FocusDesktopAction {
     type: ActionType.FOCUS_DESKTOP;
 };
@@ -64,8 +54,6 @@ export type IActions =
     FocusAppAction |
     MinimizeAppAction |
     ToggleMaximizeAppAction |
-    FocuIconAction |
-    SelectIconsAction |
     FocusDesktopAction |
     StartSelectAction |
     EndSelectAction |

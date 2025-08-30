@@ -1,6 +1,5 @@
 import { ActionType } from './constants/action-type';
 import { defaultAppState, type IAppState } from './apps/default-app-state';
-import { defaultIconState, type IIconState } from './apps/default-icon-state';
 import { Focusing as FOCUSING } from './constants/focusing';
 import { PowerState as POWER_STATE } from './constants/power-state';
 import type { IActions } from './constants/reduce-action';
@@ -10,7 +9,6 @@ interface IState {
     nextAppID: number;
     nextZIndex: number;
     focusing: FOCUSING;
-    icons: IIconState[];
     selecting: null | {
         x: number;
         y: number;
@@ -23,7 +21,6 @@ export const initState: IState = {
     nextAppID: defaultAppState.length,
     nextZIndex: defaultAppState.length,
     focusing: FOCUSING.WINDOW,
-    icons: defaultIconState,
     selecting: null,
     powerState: POWER_STATE.START,
 };
@@ -69,9 +66,7 @@ export const reducer = (state: IState, action: IActions): IState => {
                 focusing:
                     state.apps.length > 1
                         ? FOCUSING.WINDOW
-                        : state.icons.find((icon) => icon.isFocus)
-                            ? FOCUSING.ICON
-                            : FOCUSING.DESKTOP,
+                        : FOCUSING.DESKTOP,
             };
         case ActionType.FOCUS_APP: {
             const apps = state.apps.map((app) =>
@@ -108,45 +103,15 @@ export const reducer = (state: IState, action: IActions): IState => {
                 focusing: FOCUSING.WINDOW,
             };
         }
-        case ActionType.FOCUS_ICON: {
-            const icons = state.icons.map((icon) => ({
-                ...icon,
-                isFocus: icon.id === action.payload,
-            }));
-            return {
-                ...state,
-                focusing: FOCUSING.ICON,
-                icons,
-            };
-        }
-        case ActionType.SELECT_ICONS: {
-            const icons = state.icons.map((icon) => ({
-                ...icon,
-                isFocus: action.payload.includes(icon.id),
-            }));
-            return {
-                ...state,
-                icons,
-                focusing: FOCUSING.ICON,
-            };
-        }
         case ActionType.FOCUS_DESKTOP:
             return {
                 ...state,
                 focusing: FOCUSING.DESKTOP,
-                icons: state.icons.map((icon) => ({
-                    ...icon,
-                    isFocus: false,
-                })),
             };
         case ActionType.START_SELECT:
             return {
                 ...state,
                 focusing: FOCUSING.DESKTOP,
-                icons: state.icons.map((icon) => ({
-                    ...icon,
-                    isFocus: false,
-                })),
                 selecting: action.payload,
             };
         case ActionType.END_SELECT:
