@@ -1,41 +1,20 @@
-import Notepad from './Notepad/component';
-import Paint from './Paint/component';
-import TaipeiTrash from './TaipeiTrash/component';
+import type { AppManifest } from '../../interfaces/app-manifest';
 import notepad from '../../assets/windowsIcons/327(16x16).png';
 import paint from '../../assets/windowsIcons/680(16x16).png';
 import garbageTruck from '../../assets/windowsIcons/garbage-truck.png';
 
 import error from './ErrorBox';
 import ie from './InternetExplorer';
+import Notepad from './Notepad/component';
+import Paint from './Paint/component';
+import TaipeiTrash from './TaipeiTrash/component';
+import myComputer from './MyComputer';
 
-interface IAppSetting {
-  header: {
-    icon: string;
-    title: string;
-    buttons?: string[];
-    noFooterWindow?: boolean;
-  };
-  component: React.FC<any>;
-  defaultSize: {
-    width: number;
-    height: number;
-  };
-  defaultOffset: {
-    x: number;
-    y: number;
-  };
-
-  resizable: boolean;
-  minimized: boolean;
-  maximized: boolean;
-
-  multiInstance: boolean;
-};
-
-export const appSettings: Record<string, IAppSetting> = {
+export const appSettings: Record<string, AppManifest> = {
   'Internet Explorer': ie,
   Error: error,
   Notepad: {
+    id: "ShizukuIchi.winXP.Notepad",
     header: {
       icon: notepad,
       title: 'Untitled - Notepad',
@@ -55,6 +34,7 @@ export const appSettings: Record<string, IAppSetting> = {
     multiInstance: true,
   },
   Paint: {
+    id: "ShizukuIchi.winXP.Paint",
     header: {
       icon: paint,
       title: 'Untitled - Paint',
@@ -74,6 +54,7 @@ export const appSettings: Record<string, IAppSetting> = {
     multiInstance: true,
   },
   TaipeiTrash: {
+    id: "FlyPie.TaipeiTrash",
     header: {
       icon: garbageTruck,
       title: 'Taipei Trash',
@@ -92,4 +73,5 @@ export const appSettings: Record<string, IAppSetting> = {
     maximized: window.innerWidth < 800,
     multiInstance: false,
   },
+  'My Computer': myComputer,
 };

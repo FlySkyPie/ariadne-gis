@@ -1,6 +1,5 @@
-import computer from '../../assets/windowsIcons/676(16x16).png';
+import type { AppManifest } from '../../interfaces/app-manifest';
 
-import MyComputer from './MyComputer/component';
 import { appSettings } from './app-settings';
 
 const gen = () => {
@@ -13,29 +12,7 @@ const gen = () => {
 const genId = gen();
 const genIndex = gen();
 
-export interface IAppState {
-    component: React.FC<any>;
-
-    header: {
-        title: string;
-        icon: string;
-        noFooterWindow?: boolean;
-    };
-
-    defaultSize: {
-        width: number;
-        height: number;
-    };
-
-    defaultOffset: {
-        x: number;
-        y: number;
-    };
-
-    resizable: boolean;
-    minimized: boolean;
-    maximized: boolean;
-
+export interface IAppState extends Omit<AppManifest, 'id'> {
     id: number;
     zIndex: number;
 
@@ -51,24 +28,12 @@ export const defaultAppState: IAppState[] = [
             y: 20,
         },
     }),
-    {
-        component: MyComputer,
-        header: {
-            title: 'My Computer',
-            icon: computer,
-        },
-        defaultSize: {
-            width: 660,
-            height: 500,
-        },
+    Object.assign({ ...appSettings['My Computer'] }, {
+        id: genId(),
+        zIndex: genIndex(),
         defaultOffset: {
             x: 250,
             y: 40,
         },
-        resizable: true,
-        minimized: false,
-        maximized: window.innerWidth < 800,
-        id: genId(),
-        zIndex: genIndex(),
-    },
+    }),
 ];
