@@ -1,11 +1,11 @@
 import type { AppManifest } from '../../interfaces/app-manifest';
-import paint from '../../assets/windowsIcons/680(16x16).png';
+
 import garbageTruck from '../../assets/windowsIcons/garbage-truck.png';
 
 import error from './ErrorBox';
 import ie from './InternetExplorer';
 import notepad from './Notepad';
-import Paint from './Paint/component';
+import paint from './Paint';
 import TaipeiTrash from './TaipeiTrash/component';
 import myComputer from './MyComputer';
 
@@ -13,26 +13,7 @@ export const appSettings: Record<string, AppManifest> = {
   'Internet Explorer': ie,
   Error: error,
   Notepad: notepad,
-  Paint: {
-    id: "ShizukuIchi.winXP.Paint",
-    header: {
-      icon: paint,
-      title: 'Untitled - Paint',
-    },
-    component: Paint,
-    defaultSize: {
-      width: 660,
-      height: 500,
-    },
-    defaultOffset: {
-      x: 280,
-      y: 70,
-    },
-    resizable: true,
-    minimized: false,
-    maximized: window.innerWidth < 800,
-    multiInstance: true,
-  },
+  Paint: paint,
   TaipeiTrash: {
     id: "FlyPie.TaipeiTrash",
     header: {
