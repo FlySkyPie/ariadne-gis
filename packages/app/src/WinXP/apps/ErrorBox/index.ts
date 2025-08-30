@@ -4,7 +4,7 @@ import type { AppManifest } from '@ariadne/sdk';
 
 import icon from './assets/fxemoji--crossmark.svg?url';
 
-const ErrorApp = lazy(() => import('./component'));;
+const About = lazy(() => import('./component'));;
 
 const manifest: AppManifest = {
     id: "system.error",
@@ -16,7 +16,7 @@ const manifest: AppManifest = {
         buttons: ['close'],
         noFooterWindow: true,
     },
-    component: ErrorApp,
+    component: About,
     defaultSize: {
         width: 380,
         height: 0,
