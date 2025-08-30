@@ -1,8 +1,7 @@
-import iePaper from '../../assets/windowsIcons/ie-paper.png';
 import computer from '../../assets/windowsIcons/676(16x16).png';
 
-import InternetExplorer from './InternetExplorer/component';
 import MyComputer from './MyComputer/component';
+import { appSettings } from './app-settings';
 
 const gen = () => {
     let id = -1;
@@ -44,26 +43,14 @@ export interface IAppState {
 }
 
 export const defaultAppState: IAppState[] = [
-    {
-        component: InternetExplorer,
-        header: {
-            title: 'Internet Explorer',
-            icon: iePaper,
-        },
-        defaultSize: {
-            width: 700,
-            height: 500,
-        },
+    Object.assign({ ...appSettings['Internet Explorer'] }, {
+        id: genId(),
+        zIndex: genIndex(),
         defaultOffset: {
             x: 130,
             y: 20,
         },
-        resizable: true,
-        minimized: false,
-        maximized: window.innerWidth < 800,
-        id: genId(),
-        zIndex: genIndex(),
-    },
+    }),
     {
         component: MyComputer,
         header: {
