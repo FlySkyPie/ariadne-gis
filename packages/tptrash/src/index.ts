@@ -2,17 +2,17 @@ import { lazy } from 'react';
 
 import type { AppManifest } from '@ariadne/sdk';
 
-import garbageTruck from './assets/garbage-truck.png';
+import garbageTruck from './assets/icon.png';
 
 const TaipeiTrash = lazy(() => import('./component'));;
 
 const manifest: AppManifest = {
   id: "FlyPie.TaipeiTrash",
-  name: 'TaipeiTrash',
+  name: '台北市垃圾車',
   icon: garbageTruck,
   header: {
     icon: garbageTruck,
-    title: 'Taipei Trash',
+    title: '台北市垃圾車',
   },
   component: TaipeiTrash,
   defaultSize: {
@@ -20,8 +20,8 @@ const manifest: AppManifest = {
     height: 300,
   },
   defaultOffset: {
-    x: 280,
-    y: 70,
+    x: window.innerWidth - 300,
+    y: 0,
   },
   resizable: true,
   minimized: false,

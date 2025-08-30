@@ -2,7 +2,9 @@ import { useResizeDetector } from 'react-resize-detector';
 import Map from 'react-map-gl/maplibre';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-import styles from './styles.module.scss'
+import { GISRenderer } from '@ariadne/sdk';
+
+import styles from './styles.module.scss';
 
 export const MapCanvas: React.FC = () => {
     const { width, height, ref } = useResizeDetector<HTMLDivElement>();
@@ -23,6 +25,7 @@ export const MapCanvas: React.FC = () => {
                     mapStyle="https://pnorman.github.io/tilekiln-shortbread-demo/colorful.json"
                     interactive
                 >
+                    <GISRenderer />
                 </Map>
             </div>
         </div>
